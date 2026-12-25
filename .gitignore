@@ -1,0 +1,9 @@
+# only the installer belongs here, never the app's source
+*.exe
+!docs/BubuOS-Setup.exe
+*.cpp
+*.inl
+*.h
+*.obj
+*.log
+__pycache__/

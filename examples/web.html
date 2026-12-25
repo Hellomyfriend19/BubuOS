@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass shader, smallest example</title>
+<style>body{margin:0;overflow:hidden;background:#123b5d}canvas{display:block;width:100vw;height:100vh;touch-action:none}p{position:fixed;left:20px;bottom:12px;margin:0;color:#fff;font:15px system-ui;text-shadow:0 1px 4px #000}</style>
+<canvas></canvas><p>Move the pointer. Click for another kind of glass.</p>
+<!-- the shader, translated from shader/glass.hlsl by tools/build_web.py -->
+<script src="../docs/glass.js"></script>
+<script>
+const cv = document.querySelector('canvas'), gl = cv.getContext('webgl2', { alpha: false }), back = document.createElement('canvas');
+
+// size, radius | refraction, edge, colour split, tint strength | shadow strength, size | tint | blur | light layers
+const KINDS = [
+  { w: 420, h: 150, r: 34, s: [2.15, 5, .02, 0],     sh: [.2, 10],  t: [1, 1, 1],       b: 1,  fx: 8 },     // clear slab
+  { w: 560, h: 72,  r: 22, s: [2.15, 5, .02, 0],     sh: [.2, 4],   t: [.19, .19, .21], b: 4,  fx: 1.3 },   // dock, light mode
+  { w: 240, h: 320, r: 12, s: [1.4, 9, .015, 0],     sh: [.34, 18], t: [.26, .26, .31], b: 24, fx: 2 },     // menu
+  { w: 96,  h: 24,  r: 12, s: [.9, 5, .03, 0],       sh: [.14, 5],  t: [.1, .11, .15],  b: 4,  fx: 9.3, bubble: true }   // name label
+];
+let kind = 0, mx = innerWidth / 2, my = innerHeight / 2;
+
+function program(fs) {
+  const vs = '#version 300 es\nvoid main(){vec2 t=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(t*2.-1.,0,1);}', p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p); return p;
+}
+const copy = program('#version 300 es\nprecision highp float;uniform sampler2D t;uniform vec2 z;out vec4 o;void main(){o=vec4(texture(t,vec2(gl_FragCoord.x,z.y-gl_FragCoord.y)/z).rgb,1);}');
+const glass = program(GLASS_GLSL);
+gl.useProgram(glass); gl.uniform1i(gl.getUniformLocation(glass, 'gDesktop'), 0); gl.uniform1i(gl.getUniformLocation(glass, 'gSdf'), 1); gl.uniformBlockBinding(glass, gl.getUniformBlockIndex(glass, 'Params'), 0);
+const ub = gl.createBuffer(); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, ub); gl.bufferData(gl.UNIFORM_BUFFER, 176, gl.DYNAMIC_DRAW);
+gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);                    // the shader returns premultiplied colour
+
+// what lies behind the glass: anything you can put into a texture
+function picture() {
+  const W = cv.width = back.width = innerWidth * devicePixelRatio, H = cv.height = back.height = innerHeight * devicePixelRatio, c = back.getContext('2d'), g = c.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#123b5d'); g.addColorStop(.55, '#2f8aa4'); g.addColorStop(1, '#ffb08a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const n = 9; for (let i = 0; i < n; i++) { c.fillStyle = ['#ffffff', '#ffcf5c', '#ff6f61', '#7ad0c4'][i % 4]; c.fillRect(W * (i + .3) / n, H * .2, W / n * .35, H * .6); }
+  c.fillStyle = '#0c2a42'; c.font = `800 ${H * .16}px system-ui`; c.textAlign = 'center'; c.fillText('Liquid glass', W / 2, H * .56);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, back); gl.generateMipmap(gl.TEXTURE_2D);      // the small copies make wide blurs cheap
+}
+function draw() {
+  const W = cv.width, H = cv.height, d = devicePixelRatio, k = KINDS[kind], x = mx - k.w / 2, y = my - k.h / 2, m = 90;
+  gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST); gl.useProgram(copy); gl.uniform2f(gl.getUniformLocation(copy, 'z'), W, H); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const box = [Math.max(0, (x - m) * d), Math.max(0, (y - m) * d), Math.min(W, (x + k.w + m) * d), Math.min(H, (y + k.h + m) * d)].map(Math.round);
+  gl.bufferSubData(gl.UNIFORM_BUFFER, 0, new Float32Array([
+    W, H, mx * d, my * d,                    // uA  window size, glass centre
+    k.w * d, k.h * d, 0, 0,                  // uB  glass size
+    W, H, d, 0,                              // uC  texture size, pixels per unit, time
+    ...k.s,                                  // uD  refraction, edge, colour split, tint strength
+    0, k.r, ...k.sh,                         // uE  grain, corner radius, shadow
+    ...k.t, 1,                               // uF  tint, opacity
+    ...box,                                  // uG  the area that is drawn
+    0, 4, m, 1,                              // uH  shadow offset, shadow fade, rim
+    k.bubble ? 3 : 0, 1, k.b, 0,             // uI  shape, picture scale, blur
+    ...(k.bubble ? [0, 6.4, 1, 0] : [0, 0, 0, 1]),   // uJ  bubble tail / press light
+    k.fx, 1, 1, 0 ]));                       // uK  light layers, their size and strength
+  gl.useProgram(glass); gl.enable(gl.BLEND); gl.enable(gl.SCISSOR_TEST); gl.scissor(box[0], H - box[3], Math.max(box[2] - box[0], 0), Math.max(box[3] - box[1], 0)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+onresize = () => { picture(); draw(); }; onpointermove = e => { mx = e.clientX; my = e.clientY; draw(); }; onclick = () => { kind = (kind + 1) % KINDS.length; draw(); };
+onresize();
+</script>

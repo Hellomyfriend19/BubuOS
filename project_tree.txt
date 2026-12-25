@@ -1,0 +1,57 @@
+.
+├── Makefile
+├── apps
+│   ├── bubuedit.c
+│   ├── bubufiles.c
+│   ├── bubuterm.c
+│   └── bubuweb.c
+├── boot
+│   ├── Boot.asm
+│   └── boot.bin
+├── disk.img
+├── gui
+│   ├── bubushell.c
+│   ├── font.c
+│   ├── qemu-0.10.0.tar.gz
+│   ├── render.c
+│   ├── render.h
+│   ├── setup.c
+│   ├── spring.c
+│   ├── window.c
+│   └── window.h
+├── isodir
+│   └── boot
+│       └── grub
+│           └── grub.cfg
+├── kernel
+│   ├── drivers
+│   │   ├── io.h
+│   │   └── mouse.c
+│   ├── fs
+│   │   ├── fat32.c
+│   │   └── vfs.h
+│   ├── include
+│   │   └── config.h
+│   ├── kernel.c
+│   ├── linker.ld
+│   ├── mm
+│   │   ├── pmm.c
+│   │   ├── vmm.c
+│   │   └── vmm.h
+│   ├── net
+│   │   ├── net.h
+│   │   └── stack.c
+│   ├── proc
+│   │   ├── context.asm
+│   │   ├── proc.c
+│   │   ├── proc.h
+│   │   └── switch.asm
+│   └── syscall
+│       └── syscall.c
+├── kernel.asm
+├── kernel.bin
+├── project_tree.txt
+└── tools
+    └── mkimage.sh
+
+16 directories, 39 files
