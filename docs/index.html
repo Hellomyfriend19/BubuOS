@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BubuOS</title>
-<meta name="claude:search" content="Website for BubuOS, a Liquid Glass shell launcher for Windows 10 and 11. The first screen plays a landscape video behind glass letters and glass buttons, all bent live by the app's own shader. Below it are a glass playground with sliders, a real screenshot, the feature list and build steps.">
-<meta name="description" content="BubuOS is a Liquid Glass shell launcher for Windows 10 and 11: glass dock, menu bar, Spotlight, Mission Control, widgets and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123b5d'/%3E%3Cpath d='M16 5l6.6 9.4a8 8 0 1 1-13.2 0z' fill='%23ffb08a'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Website for BubuOS, a glass shell launcher for Windows 10 and 11. The first screen plays a landscape video behind glass letters and glass buttons, all bent live by the app's own shader. Below it are a glass playground with sliders, a real screenshot, the feature list and build steps.">
+<meta name="description" content="BubuOS is a glass shell launcher for Windows 10 and 11: glass dock, menu bar, Quick Search, Overview, widgets and more.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
 <style>
@@ -45,7 +45,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--p
     <h1>BubuOS</h1>
     <div>
       <a class="pill blue" data-g="blue" data-dl href="BubuOS-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
-      <a class="pill" data-g="btn" href="https://github.com/hellomyfriend19/BubuOS"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
+      <a class="pill" data-g="btn" href="https://github.com/hellomyfriend19"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
       <a class="pill" data-g="btn" href="#playground">Play with the glass</a>
     </div>
   </div>
@@ -62,6 +62,7 @@ input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;ba
 input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--on,#fff) var(--v,50%),var(--off,#fff5) 0)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:18px;margin-top:-6.5px;border-radius:9px;background:#fff;box-shadow:0 1px 4px #0005}
 input[type=range]::-moz-range-thumb{width:26px;height:18px;border:0;border-radius:9px;background:#fff;box-shadow:0 1px 4px #0005}
+#drop{left:70%;top:14%;width:96px;height:96px;border-radius:48px;cursor:grab;touch-action:none}#drop:active{cursor:grabbing}
 .tog{position:absolute;left:32px;bottom:30px;width:92px;height:40px;background:none;border:0;cursor:pointer;touch-action:none}
 .thumb{width:56px;height:34px;border-radius:17px;pointer-events:none}
 .ctl{display:flex;flex-direction:column;justify-content:space-between;gap:8px;--on:var(--link);--off:var(--line)}
@@ -71,10 +72,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:18px;border:0;border-radiu
 </style>
 <main>
 <section id="playground" class="page"><div class="wrap">
-  <div class="top"><h2>This is the real shader</h2><p class="lead">Every piece of glass on this page is drawn by the app's own shader, translated from HLSL to WebGL. It's open source, so you can use it too. Drag the slab, press the switch, change the numbers.</p></div>
+  <div class="top"><h2>This is the real shader</h2><p class="lead">Every piece of glass on this page is drawn by the app's own shader, translated from HLSL to WebGL. Pull the slab and the drop into each other and they flow together. Press the switch, change the numbers.</p></div>
   <div class="lab">
     <div class="stage" id="lab"><canvas aria-hidden="true"></canvas>
       <div class="g" id="slab" data-g="slab" tabindex="0" role="img" aria-label="Glass slab, drag to move. Arrow keys move it too.">Drag me</div>
+      <div class="g" id="drop" data-g="slab" data-r="48" tabindex="0" role="img" aria-label="Glass drop, drag it to the slab and they flow together. Arrow keys move it too."></div>
       <button class="tog" id="tog" role="switch" aria-checked="true" aria-label="Sample glass switch"><span class="g thumb" id="thumb" data-g="thumb"></span></button>
     </div>
     <form class="ctl" id="ctl"></form>
@@ -87,8 +89,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:18px;border:0;border-radiu
 @media(max-width:860px){#screenshot{padding:60px 0}#screenshot .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="screenshot" class="page"><div class="wrap">
-  <div class="in"><h2>On a real Windows 10 PC</h2><p class="lead">The menu bar, widgets, Control Center and dock are all BubuOS. The Windows taskbar is hidden while it runs and comes back when you quit.</p></div>
-  <img src="screenshot.jpg" width="1920" height="1080" alt="BubuOS running on a Windows desktop: menu bar at the top, clock, calendar and weather widgets on the left, Control Center open on the right and a glass dock at the bottom.">
+  <div class="in"><h2>On a real Windows 10 PC</h2><p class="lead">The menu bar, widgets, Quick Panel and dock are all BubuOS. The Windows taskbar is hidden while it runs and comes back when you quit.</p></div>
+  <img src="screenshot.jpg" width="1920" height="1080" alt="BubuOS running on a Windows desktop: menu bar at the top, clock, calendar and weather widgets on the left, Quick Panel open on the right and a glass dock at the bottom.">
 </div></section>
 
 <style>
@@ -120,16 +122,16 @@ footer{background:#0c2a42;color:#c4d6e1;padding:38px 0;font-size:15px}footer .wr
 @media(max-width:860px){#install section .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="install" class="page"><section><div class="wrap">
-  <div><h2>Download BubuOS</h2>
+  <div><img src="icon.png" alt="" width="84" height="84" style="display:block;margin-bottom:18px"><h2>Download BubuOS</h2>
     <p class="lead">Free, for Windows 10 (version 2004 or newer) and Windows 11. No administrator rights needed.</p>
     <a class="cta big" data-dl href="BubuOS-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
-    <p class="note" id="dlnote">BubuOS-Setup.exe, for 64-bit Windows</p>
+    <p class="note" id="dlnote">BubuOS-Setup.exe, version 1.0.0, 9.8 MB</p>
     <ol><li>Open <code>BubuOS-Setup.exe</code> and follow the steps.</li><li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. That appears because the installer isn't signed yet.</li><li>To quit, right-click the dock or press <kbd>Ctrl Alt Shift Q</kbd>. Your taskbar comes back.</li></ol></div>
-  <aside><h3>Take the glass with you</h3><ul><li>The glass shader is open source under the MIT licence.</li><li>It is one HLSL file for Direct3D 11, with a small example for the browser.</li><li>The app itself is free, but its source code is not public.</li></ul>
-    <a class="cta" href="https://github.com/hellomyfriend19/BubuOS"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
-    </aside>
+  <aside><h3>Build it yourself</h3><ul><li>Install Visual Studio with <b>Desktop development with C++</b>.</li><li>Get the source and run <code>build.bat</code>.</li><li>For a setup program, compile <code>installer\BubuOS.iss</code> in Inno Setup 6.</li></ul>
+    <a class="cta" href="https://github.com/hellomyfriend19"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
+    <details><summary>Check the file</summary><p>SHA-256 of the installer:</p><code>b2e9e9cd324ea7a28e6968a1b300e1c7704fb4ab7f594a388497cd96f37aa274</code></details></aside>
 </div></section>
-<footer><div class="wrap"><p>BubuOS, by <a href="https://github.com/hellomyfriend19">github.com/hellomyfriend19</a></p><p>An independent project. Not made or endorsed by Apple or Microsoft.</p></div></footer></div>
+<footer><div class="wrap"><p>BubuOS, by <a href="https://github.com/hellomyfriend19">github.com/hellomyfriend19</a></p><p>An independent project. Not made or endorsed by Microsoft. Fonts: Inter, Nunito and Pacifico, SIL Open Font License.</p></div></footer></div>
 </main>
 <script src="glass.js"></script>
 <script>
@@ -143,7 +145,7 @@ const LOOK = {
   btn:    { s: [1.1, 6, .015, .68],  sh: [.32, 10], t: [.03, .08, .14], b: 5,  fx: 8, k: .5 },
   blue:   { s: [1.3, 7, .015, .86],  sh: [.32, 10], t: [.0, .40, .98],  b: 4,  fx: 8, k: .5, a: 1.15 },
   title:  { s: [2.4, 5.6, .04, .40], sh: [.28, 12], t: [1, 1, 1],       b: 4,  fx: 5, k: 1.2, shape: 2 },
-  slab:   { s: [2.15, 5, .02, 0],    sh: [.2, 10],  t: [1, 1, 1],       b: 1,  fx: 8, r: 34 },
+  slab:   { s: [2.15, 5, .02, 0],    sh: [.2, 10],  t: [1, 1, 1],       b: 1,  fx: 8, r: 34, flow: 17 },
   thumb:  { s: [.75, 18.8, .02, .08], sh: [.2, 5],  t: [1, 1, 1],       b: .24, fx: 0, shape: 1, white: 1 }
 };
 
@@ -158,6 +160,7 @@ class Surface {
     this.flat = make(flat); this.glass = make(window.GLASS_GLSL); if (!gl.getProgramParameter(this.glass, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(this.glass)); return; }
     this.zl = gl.getUniformLocation(this.flat, 'z'); gl.useProgram(this.glass); gl.uniform1i(gl.getUniformLocation(this.glass, 'gDesktop'), 0); gl.uniform1i(gl.getUniformLocation(this.glass, 'gSdf'), 1); gl.uniformBlockBinding(this.glass, gl.getUniformBlockIndex(this.glass, 'Params'), 0);
     this.ub = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, this.ub); gl.bufferData(gl.UNIFORM_BUFFER, 176, gl.DYNAMIC_DRAW); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, this.ub);
+    gl.uniformBlockBinding(this.glass, gl.getUniformBlockIndex(this.glass, 'Flow'), 1); this.fb = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, this.fb); gl.bufferData(gl.UNIFORM_BUFFER, 400, gl.DYNAMIC_DRAW); gl.bindBufferBase(gl.UNIFORM_BUFFER, 1, this.fb);
     const tex = (u, min) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, min], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
     this.pic = tex(0, gl.LINEAR_MIPMAP_LINEAR); this.sdf = tex(1, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, 1, 1, 0, gl.RG, gl.FLOAT, new Float32Array(2)); gl.bindVertexArray(gl.createVertexArray()); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     this.ok = true; host.classList.add('gl');
@@ -175,11 +178,13 @@ class Surface {
     if (this.fresh) { this.fresh = false; if (this.back.width !== W || this.back.height !== H) { this.back.width = W; this.back.height = H; } this.c.setTransform(d, 0, 0, d, 0, 0); this.paint(this.c, box.width, box.height, d); try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.back); } catch { this.plain(); return; } gl.generateMipmap(gl.TEXTURE_2D); }
     gl.useProgram(this.flat); gl.uniform2f(this.zl, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(this.glass); gl.enable(gl.BLEND); gl.enable(gl.SCISSOR_TEST);
     if (this.text) this.piece(this.text, LOOK.title, W, H, d);
-    for (const e of this.host.querySelectorAll('[data-g]')) { if (!e.offsetParent) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; const o = LOOK[e.dataset.g]; this.piece({ x: r.x - box.x, y: r.y - box.y, w: r.width, h: r.height, r: o.r ?? (parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0), glow: e.glow || 0, gx: e.gx || 0, gy: e.gy || 0 }, o, W, H, d); }
+    const all = []; for (const e of this.host.querySelectorAll('[data-g]')) { if (!e.offsetParent) continue; const r = e.getBoundingClientRect(); if (!r.width) continue; const o = LOOK[e.dataset.g]; all.push([{ x: r.x - box.x, y: r.y - box.y, w: r.width, h: r.height, r: +e.dataset.r || (o.r ?? (parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0)), glow: e.glow || 0, gx: e.gx || 0, gy: e.gy || 0 }, o]); }
+    for (const [p, o] of all) this.piece(p, o, W, H, d, o.flow ? all.filter(q => q[1] === o) : []);
   }
-  piece(p, o, W, H, d) {
-    const gl = this.gl, m = o.fx >= 6 ? 24 : Math.min(o.sh[1] * 2.5, 90) + 6, sh = o.shape || 0, x0 = Math.max(0, Math.floor((p.x - m) * d)), y0 = Math.max(0, Math.floor((p.y - m) * d)), x1 = Math.min(W, Math.ceil((p.x + p.w + m) * d)), y1 = Math.min(H, Math.ceil((p.y + p.h + m) * d)); if (x1 <= x0 || y1 <= y0) return;
-    const r = Math.min(p.r || 0, Math.min(p.w, p.h) / 2);
+  // near: the pieces it flows together with, itself included
+  piece(p, o, W, H, d, near = []) {
+    const gl = this.gl, m = near.length > 1 ? o.flow * 3 : o.fx >= 6 ? 24 : Math.min(o.sh[1] * 2.5, 90) + 6, sh = o.shape || 0, x0 = Math.max(0, Math.floor((p.x - m) * d)), y0 = Math.max(0, Math.floor((p.y - m) * d)), x1 = Math.min(W, Math.ceil((p.x + p.w + m) * d)), y1 = Math.min(H, Math.ceil((p.y + p.h + m) * d)); if (x1 <= x0 || y1 <= y0) return;
+    const cap = q => Math.min(q.r || 0, Math.min(q.w, q.h) / 2), r = cap(p), flow = new Float32Array(100); let n = 0; near.forEach(([q], i) => { if (q === p) { flow[2] = i; return; } if (n > 11) return; flow.set([q.x + q.w / 2 - p.x - p.w / 2, q.y + q.h / 2 - p.y - p.h / 2, q.w / 2, q.h / 2], 4 + n * 4); flow.set([cap(q), 1, i, 0], 52 + n * 4); n++; }); flow[0] = n; flow[1] = o.flow || 0; gl.bindBuffer(gl.UNIFORM_BUFFER, this.fb); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, flow); gl.bindBuffer(gl.UNIFORM_BUFFER, this.ub);
     gl.bufferSubData(gl.UNIFORM_BUFFER, 0, new Float32Array([W, H, (p.x + p.w / 2) * d, (p.y + p.h / 2) * d, p.w * d, p.h * d, 0, 0, W, H, d, 0, ...o.s, 0, r, ...o.sh, ...o.t, 1, x0, y0, x1, y1, 0, sh === 1 ? 1.5 : 4, m, sh === 1 ? .32 : 1, sh, sh === 1 ? o.white : 1, o.b, sh === 1 ? o.s[0] : 0, ...(sh === 1 ? [.44, 0, 0, 0] : sh === 2 ? [p.scale, 0, 0, 0] : [p.glow || 0, p.gx || 0, p.gy || 0, Math.max(p.w, 60)]), o.fx + (o.fx === 1 ? .3 * (p.day || 0) : 0), o.k ?? 1, o.a ?? 1, 0]));
     gl.scissor(x0, H - y1, x1 - x0, y1 - y0); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -225,8 +230,8 @@ function paintLab(c, W, H, d) {
 const L = new Surface(lab, paintLab), placeThumb = () => { thumb.style.left = 3 + T.x * 30 + 'px'; thumb.style.top = '3px'; };
 { let on = false; const step = () => { const tx = T.on ? 1 : 0, tw = T.hold || Math.abs(tx - T.x) > .04 ? 0 : 1; T.x += (tx - T.x) * .2; T.w += (tw - T.w) * .16; const g = 1 + .32 * (1 - T.w); thumb.style.transform = `scale(${g})`; LOOK.thumb.white = T.w; placeThumb(); L.repaint(); if (Math.abs(tx - T.x) + Math.abs(tw - T.w) > .004) requestAnimationFrame(step); else on = false; }, kick = () => { if (!on) { on = true; requestAnimationFrame(step); } };
   tog.addEventListener('pointerdown', () => { T.hold = true; kick(); }); addEventListener('pointerup', () => { if (T.hold) { T.hold = false; kick(); } }); addEventListener('pointercancel', () => { T.hold = false; kick(); }); tog.onclick = () => { T.on = !T.on; tog.setAttribute('aria-checked', T.on); kick(); }; placeThumb(); }
-drag(slab, () => ({ x: slab.offsetLeft, y: slab.offsetTop }), (x, y) => { slab.style.left = clamp(x, -60, lab.clientWidth - slab.offsetWidth + 60) + 'px'; slab.style.top = clamp(y, -40, lab.clientHeight - slab.offsetHeight + 40) + 'px'; L.poke(); });
-for (const e of [slab, ...document.querySelectorAll('.pill')]) { const s = e === slab ? L : D; let to = 0, on = false; const f = () => { e.glow = (e.glow || 0) + (to - (e.glow || 0)) * .2; s.poke(); if (Math.abs(to - e.glow) > .01) requestAnimationFrame(f); else { e.glow = to; on = false; } }; const set = (v, ev) => { to = v; const r = e.getBoundingClientRect(); if (ev) { e.gx = ev.clientX - r.x - r.width / 2; e.gy = ev.clientY - r.y - r.height / 2; } if (!on) { on = true; requestAnimationFrame(f); } }; e.addEventListener('pointerdown', v => set(1, v)); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) e.addEventListener(n, () => set(0)); if (e !== slab) e.addEventListener('transitionrun', () => s.poke(500)); }
+for (const e of [slab, $('#drop')]) drag(e, () => ({ x: e.offsetLeft, y: e.offsetTop }), (x, y) => { e.style.left = clamp(x, -60, lab.clientWidth - e.offsetWidth + 60) + 'px'; e.style.top = clamp(y, -40, lab.clientHeight - e.offsetHeight + 40) + 'px'; L.poke(); });
+for (const e of [slab, $('#drop'), ...document.querySelectorAll('.pill')]) { const s = lab.contains(e) ? L : D; let to = 0, on = false; const f = () => { e.glow = (e.glow || 0) + (to - (e.glow || 0)) * .2; s.poke(); if (Math.abs(to - e.glow) > .01) requestAnimationFrame(f); else { e.glow = to; on = false; } }; const set = (v, ev) => { to = v; const r = e.getBoundingClientRect(); if (ev) { e.gx = ev.clientX - r.x - r.width / 2; e.gy = ev.clientY - r.y - r.height / 2; } if (!on) { on = true; requestAnimationFrame(f); } }; e.addEventListener('pointerdown', v => set(1, v)); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) e.addEventListener(n, () => set(0)); if (e !== slab) e.addEventListener('transitionrun', () => s.poke(500)); }
 
 const KNOBS = [['Refraction', 0, 8, .05, () => LOOK.slab.s[0], v => LOOK.slab.s[0] = v], ['Edge thickness', 1, 40, .5, () => LOOK.slab.s[1], v => LOOK.slab.s[1] = v], ['Background blur', 0, 30, .5, () => LOOK.slab.b, v => LOOK.slab.b = v], ['Colour split', 0, .12, .002, () => LOOK.slab.s[2], v => LOOK.slab.s[2] = v], ['White tint', 0, 1, .01, () => LOOK.slab.s[3], v => LOOK.slab.s[3] = v], ['Corner radius', 0, 75, 1, () => LOOK.slab.r, v => LOOK.slab.r = v]];
 const SETS = { Slab: [2.15, 5, 1, .02, 0, 34], 'Water drop': [6.5, 26, 0, .03, 0, 75], Frosted: [1.4, 9, 20, .015, .3, 24], Prism: [4, 14, 0, .12, 0, 48] }, ctl = $('#ctl');
@@ -261,17 +266,17 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 
 // ---------- features ----------
 $('#feat').innerHTML = [
-  ['Glass dock', '', 'Your pinned and running apps, with magnification, launch bounce, drag to reorder and a genie effect when you minimize.'],
+  ['Glass dock', '', 'Your pinned and running apps, with magnification, launch bounce, drag to reorder and a windows pour in when you minimize.'],
   ['Menu bar', '', "The active app's menus on the left. Wi-Fi, battery, volume, language and clock on the right."],
-  ['Spotlight', 'Alt Space', 'Finds apps, settings and files, and does maths. File search uses Everything when it is running.'],
-  ['Mission Control', 'Win Tab', 'All windows spread out with live pictures, your desktops along the top. Hot corners work too.'],
-  ['Control Center', '', 'Wi-Fi, Bluetooth, dark mode, Focus, now playing, brightness and volume.'],
-  ['Notification Center', '', 'Pull it down from the top of the screen: your Windows notifications under a large glass clock.'],
+  ['Quick Search', 'Alt Space', 'Finds apps, settings and files, and does maths. Three drops at its end search only one of them. File search uses Everything when it is running.'],
+  ['Overview', 'Win Tab', 'All windows spread out with live pictures, your desktops along the top. Hot corners work too.'],
+  ['Quick Panel', '', 'One drop of glass that parts into tiles: Wi-Fi, Bluetooth, dark mode, Quiet Mode, now playing, brightness and volume.'],
+  ['Notification Panel', '', 'Pull it down from the top of the screen: your Windows notifications under a large glass clock.'],
   ['Widgets', '', 'Clock, calendar, weather, battery and music on the desktop, below your windows.'],
-  ['Finder', '', 'A file manager with tabs (Ctrl T), icon, list and column views, tags and a path bar.'],
+  ['Folders', '', 'A file manager with tabs (Ctrl T), icon, list and column views, tags and a path bar.'],
   ['App switcher', 'Alt Tab', 'Large live previews on a glass panel.'],
   ['Screenshots', 'Win Shift 3, 4, 5', 'Full screen, area or window, with a floating thumbnail.'],
-  ['System Settings', '', 'Changes real Windows settings and every part of BubuOS.'],
+  ['PC Settings', '', 'Changes real Windows settings and every part of BubuOS.'],
   ['Rounded windows', '', 'Soft corners and a lit edge on all windows. You can switch it off per app.']
 ].map(([a, k, t]) => `<li><h3>${a}</h3>${k ? `<kbd>${k}</kbd>` : ''}<p>${t}</p></li>`).join('');
 
