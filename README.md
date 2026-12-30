@@ -11,7 +11,9 @@ It bends whatever is behind it, in real time: your wallpaper, your windows, even
 
 ### [⬇ Download for Windows](docs/BubuOS-Setup.exe?raw=true) &nbsp;&nbsp;|&nbsp;&nbsp; [Try the glass in your browser](https://hellomyfriend19.github.io/BubuOS/)
 
-Windows 10 (2004 or newer) and Windows 11 · 9.8 MB · no administrator rights needed
+Windows 10 (2004 or newer) and Windows 11 · 4.9 MB · no administrator rights needed
+
+**[VirusTotal: no security vendor flagged BubuOS 1.8.2](https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031)**
 
 </div>
 
@@ -110,6 +112,29 @@ Refraction, edge, blur, colour split, tint and radius are all sliders in the set
 
 <br>
 
+## Is BubuOS safe? Is it a trojan?
+
+No, it isn't a trojan, and you don't have to take our word for it. On 30 December 2026, VirusTotal scanned the installer of BubuOS 1.8.2 and **no security vendor flagged it as malicious**. **[See the report](https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031)**, or upload the file you downloaded and check it yourself.
+
+Some scanners did flag older versions by mistake. The icons, fonts and sounds inside the program were scrambled, which can look like something a trojan would hide. Since 1.8.2 they are stored as they are.
+
+SHA-256 of the 1.8.2 installer:
+
+```
+991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031
+```
+
+Got BubuOS from somewhere else? In PowerShell, `Get-FileHash BubuOS-Setup.exe` has to show the same number. If it doesn't, it isn't this file: delete it and download it here.
+
+**What it sees on your PC, and why**
+
+| | |
+|---|---|
+| **Your screen** | The glass needs the picture behind it. It is used to draw and isn't sent anywhere |
+| **Keys** | It listens for shortcuts like `Win`, `Alt` `Tab`, `Print Screen` and the volume keys. What you type is never saved or sent |
+| **The internet** | Only for updates and for the weather widget, which finds your city from your internet address unless you pick one |
+| **Browser data** | It never opens your cookies, passwords or history |
+
 ## Made to be safe to try
 
 - **Nothing is injected** into your other programs.
@@ -120,7 +145,7 @@ Refraction, edge, blur, colour split, tint and radius are all sliders in the set
 ## Get it
 
 1. Download **[BubuOS-Setup.exe](docs/BubuOS-Setup.exe?raw=true)** and open it.
-2. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The installer isn't signed yet.
+2. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The installer isn't signed yet, so Windows doesn't know who made it.
 3. To quit, right-click the dock or press `Ctrl` `Alt` `Shift` `Q`.
 
 <details>
