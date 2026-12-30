@@ -13,8 +13,6 @@ It bends whatever is behind it, in real time: your wallpaper, your windows, even
 
 Windows 10 (2004 or newer) and Windows 11 · 4.9 MB · no administrator rights needed
 
-[![VirusTotal: no security vendor flagged BubuOS 1.8.2](https://img.shields.io/badge/VirusTotal_1.8.2-0_flags-2ea44f?style=for-the-badge&logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031)
-
 </div>
 
 <br>
