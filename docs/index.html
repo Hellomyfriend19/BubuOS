@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BubuOS: a liquid glass desktop for Windows 10 and 11</title>
 <meta name="claude:search" content="Website for BubuOS, a glass shell launcher for Windows 10 and 11. The first screen plays a landscape video behind glass letters and glass buttons, all bent live by the app's own shader. Below it are a glass playground with sliders, a real screenshot, the feature list and build steps.">
-<meta name="description" content="BubuOS is a glass shell launcher for Windows 10 and 11: glass dock, menu bar, Quick Search, Overview, widgets and more. Free. No security vendor on VirusTotal flagged version 1.8.2.">
+<meta name="description" content="BubuOS is a glass shell launcher for Windows 10 and 11: glass dock, menu bar, Quick Search, Overview, widgets and more. Free.">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
@@ -44,7 +44,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--p
   <div class="hero">
     <h1>BubuOS</h1>
     <div>
-      <a class="pill blue" data-g="blue" data-dl href="BubuOS-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
+      <a class="pill blue" data-g="blue" data-dl href="https://github.com/Hellomyfriend19/BubuOS/releases/latest/download/BubuOS-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
       <a class="pill" data-g="btn" href="https://github.com/hellomyfriend19"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
       <a class="pill" data-g="btn" href="#playground">Play with the glass</a>
     </div>
@@ -108,8 +108,8 @@ kbd{font:600 14px/1 Figtree,sans-serif;background:var(--band);border-radius:7px;
 <section id="safe" class="safe page"><div class="wrap">
   <h2>Is BubuOS safe?</h2>
   <dl>
-    <dt>Is it a trojan?</dt><dd>No. On 30 December 2026, VirusTotal scanned the installer of BubuOS 1.8.2 and no security vendor flagged it as malicious. <a href="https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031" rel="noopener">See the report</a>, or scan the file yourself. Some scanners flagged older versions by mistake.</dd>
-    <dt>What it sees</dt><dd>Your screen, to bend it in the glass, and shortcut keys such as Win and Alt Tab. What you type is never saved or sent, and it never opens your browser's cookies or passwords. It goes online only for updates and the weather.</dd>
+    <dt>Is it a trojan?</dt><dd>No, but some virus scanners think it might be. On 1 January 2027, 3 of 68 on VirusTotal flagged the installer of BubuOS 1.8.2, Microsoft among them. We believe these are false alarms: the app is new, not signed yet, and reads the screen and shortcut keys. <a href="#install">The report of the newest version</a> is next to the download. If you aren't sure, don't install it yet.</dd>
+    <dt>What it sees</dt><dd>Your screen, to bend it in the glass, and shortcut keys such as Win and Alt Tab. What you type is never saved or sent, and it never opens your browser's cookies or passwords. It goes online only for updates and the weather. Since 1.8.3 it starts with Windows and looks up your city only if you want that.</dd>
     <dt>No injection</dt><dd>BubuOS loads nothing into other programs. It captures the screen and draws its glass in one click-through window on top.</dd>
     <dt>The taskbar always returns</dt><dd>A second small process waits in the background. If BubuOS closes or crashes, it brings the Windows taskbar back.</dd>
     <dt>Out of the way in games</dt><dd>When a fullscreen app starts, the glass hides and the capture stops.</dd>
@@ -126,12 +126,12 @@ footer{background:#0c2a42;color:#c4d6e1;padding:38px 0;font-size:15px}footer .wr
 <div id="install" class="page"><section><div class="wrap">
   <div><img src="icon.png" alt="" width="84" height="84" style="display:block;margin-bottom:18px"><h2>Download BubuOS</h2>
     <p class="lead">Free, for Windows 10 (version 2004 or newer) and Windows 11. No administrator rights needed.</p>
-    <a class="cta big" data-dl href="BubuOS-Setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
-    <p class="note" id="dlnote">BubuOS-Setup.exe, version 1.8.2, 4.9 MB</p>
+    <a class="cta big" data-dl href="https://github.com/Hellomyfriend19/BubuOS/releases/latest/download/BubuOS-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download now</a>
+    <p class="note" id="dlnote">BubuOS-Setup.exe</p>
     <ol><li>Open <code>BubuOS-Setup.exe</code> and follow the steps.</li><li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. That appears because the installer isn't signed yet.</li><li>To quit, right-click the dock or press <kbd>Ctrl Alt Shift Q</kbd>. Your taskbar comes back.</li></ol></div>
-  <aside><h3>Build it yourself</h3><ul><li>Install Visual Studio with <b>Desktop development with C++</b>.</li><li>Get the source and run <code>build.bat</code>.</li><li>For a setup program, compile <code>installer\BubuOS.iss</code> in Inno Setup 6.</li></ul>
+  <aside><h3>Check it yourself</h3><ul><li>Upload the installer to <a href="https://www.virustotal.com/" rel="noopener">VirusTotal</a> before you open it.</li><li>Compare its SHA-256 in PowerShell: <code>Get-FileHash BubuOS-Setup.exe</code></li></ul>
     <a class="cta" href="https://github.com/hellomyfriend19"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.6 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.3-5.2 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8z"/></svg>View on GitHub</a>
-    <details><summary>Check the file</summary><p>SHA-256 of the installer:</p><code id="sha">991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031</code><p style="margin-top:12px"><a id="vt" href="https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031" rel="noopener">Look this file up on VirusTotal</a></p></details></aside>
+    <details open><summary>Check the file</summary><p>SHA-256 of the installer:</p><code id="sha">991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031</code><p style="margin-top:12px"><a id="vt" href="https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031" rel="noopener">Look this file up on VirusTotal</a></p></details></aside>
 </div></section>
 <footer><div class="wrap"><p>BubuOS, by <a href="https://github.com/hellomyfriend19">github.com/hellomyfriend19</a></p><p>An independent project. Not made or endorsed by Microsoft. Fonts: Inter, Nunito and Pacifico, SIL Open Font License.</p></div></footer></div>
 </main>
@@ -245,7 +245,7 @@ ctl.addEventListener('input', e => { KNOBS[e.target.id.slice(1)][5](+e.target.va
 // version and SHA-256 of the installer that is online right now, written by make-installer.bat
 fetch('version.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => {
   const [v, h] = t.trim().split(/\s+/); if (!/^[\d.]+$/.test(v) || !/^[0-9a-f]{64}$/.test(h || '')) return;
-  $('#sha').textContent = h; $('#vt').href = 'https://www.virustotal.com/gui/file/' + h; if (v !== '1.8.2') $('#dlnote').textContent = 'BubuOS-Setup.exe, version ' + v;
+  $('#sha').textContent = h; $('#vt').href = 'https://www.virustotal.com/gui/file/' + h; $('#dlnote').textContent = 'BubuOS-Setup.exe, version ' + v;
 }).catch(() => {});
 if (window.claude || /claude/.test(location.hostname)) document.querySelectorAll('[data-dl]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#dlnote').textContent = 'This is a preview, downloads only work on the real website.'; toPage($('#install')); }));
 

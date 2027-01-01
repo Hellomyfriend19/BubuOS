@@ -9,9 +9,9 @@
 **BubuOS replaces the taskbar with a living sheet of glass.**<br>
 It bends whatever is behind it, in real time: your wallpaper, your windows, even a playing video.
 
-### [⬇ Download for Windows](docs/BubuOS-Setup.exe?raw=true) &nbsp;&nbsp;|&nbsp;&nbsp; [Try the glass in your browser](https://hellomyfriend19.github.io/BubuOS/)
+### [⬇ Download for Windows](https://github.com/Hellomyfriend19/BubuOS/releases/latest/download/BubuOS-Setup.exe) &nbsp;&nbsp;|&nbsp;&nbsp; [Try the glass in your browser](https://hellomyfriend19.github.io/BubuOS/)
 
-Windows 10 (2004 or newer) and Windows 11 · 4.9 MB · no administrator rights needed
+Windows 10 (2004 or newer) and Windows 11 · no administrator rights needed
 
 </div>
 
@@ -42,7 +42,7 @@ This is a real Windows 10 PC.
 
 ### Quick Panel
 
-Wi-Fi, Bluetooth, dark mode, Quiet Mode, music, brightness and sound. Every tile is its own piece of glass, and every switch does the real thing.
+Wi-Fi, Bluetooth, dark mode, Quiet Mode, music, brightness and sound. Pick a network and type its password, pair your headphones, or switch speakers without opening a settings window.
 
 ### Volume and brightness popups
 
@@ -99,7 +99,8 @@ Refraction, edge, blur, colour split, tint and radius are all sliders in the set
 
 | | |
 |---|---|
-| **Dock** | Magnification, launch bounce, drag to reorder, windows pour in when you minimize |
+| **Dock** | Magnification, launch bounce, drag to reorder, windows pour in when you minimize, hides until you need it. Drop files on an app to open them, or on the bin |
+| **Small details** | Charger, low battery, USB sticks with Eject, headphones, Caps Lock and keyboard language drop out of the menu bar as glass |
 | **Menu bar** | The active app's menus, network, battery, volume, language and clock |
 | **Folders** | Tabs, icon, list and column views, tags and a path bar |
 | **Notification Panel** | Your Windows notifications under a huge glass clock |
@@ -112,17 +113,11 @@ Refraction, edge, blur, colour split, tint and radius are all sliders in the set
 
 ## Is BubuOS safe? Is it a trojan?
 
-No, it isn't a trojan, and you don't have to take our word for it. On 30 December 2026, VirusTotal scanned the installer of BubuOS 1.8.2 and **no security vendor flagged it as malicious**. **[See the report](https://www.virustotal.com/gui/file/991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031)**, or upload the file you downloaded and check it yourself.
+No, but some virus scanners think it might be. On 1 January 2027, 3 of 68 scanners on VirusTotal flagged the installer of BubuOS 1.8.2: Microsoft, SecureAge and Arctic Wolf. The other 65 found nothing. Every version is a new file, so the result changes: each one links to its own report on the [releases page](https://github.com/Hellomyfriend19/BubuOS/releases/latest).
 
-Some scanners did flag older versions by mistake. The icons, fonts and sounds inside the program were scrambled, which can look like something a trojan would hide. Since 1.8.2 they are stored as they are.
+We believe these are false alarms. BubuOS is new and not signed, and it does things that dangerous programs do as well: it listens for shortcuts and reads the screen for the glass. What it does with that is in the table below. If you aren't sure, don't install it yet. Please don't turn off your virus scanner for it.
 
-SHA-256 of the 1.8.2 installer:
-
-```
-991857f128a10eed70a5a941e6851f18a61fa3d4b8aa0175e49714e4b1e8b031
-```
-
-Got BubuOS from somewhere else? In PowerShell, `Get-FileHash BubuOS-Setup.exe` has to show the same number. If it doesn't, it isn't this file: delete it and download it here.
+Got BubuOS from somewhere else? In PowerShell, `Get-FileHash BubuOS-Setup.exe` has to show the number on the [website](https://hellomyfriend19.github.io/BubuOS/) under "Check the file". If it doesn't, delete it and download it here.
 
 **What it sees on your PC, and why**
 
@@ -130,7 +125,9 @@ Got BubuOS from somewhere else? In PowerShell, `Get-FileHash BubuOS-Setup.exe` h
 |---|---|
 | **Your screen** | The glass needs the picture behind it. It is used to draw and isn't sent anywhere |
 | **Keys** | It listens for shortcuts like `Win`, `Alt` `Tab`, `Print Screen` and the volume keys. What you type is never saved or sent |
-| **The internet** | Only for updates and for the weather widget, which finds your city from your internet address unless you pick one |
+| **The internet** | Only for updates and for the weather widget. Since 1.8.3 the weather asks for a city first, and finds it from your internet address only if you choose that |
+| **Starting with Windows** | Since 1.8.3 only if you switch it on in BubuOS Settings |
+| **Updates** | It looks for a new version once a day and asks you. Nothing is downloaded before you say yes, and a file that isn't exactly the published one is thrown away |
 | **Browser data** | It never opens your cookies, passwords or history |
 
 ## Made to be safe to try
@@ -142,24 +139,9 @@ Got BubuOS from somewhere else? In PowerShell, `Get-FileHash BubuOS-Setup.exe` h
 
 ## Get it
 
-1. Download **[BubuOS-Setup.exe](docs/BubuOS-Setup.exe?raw=true)** and open it.
+1. Download **[BubuOS-Setup.exe](https://github.com/Hellomyfriend19/BubuOS/releases/latest/download/BubuOS-Setup.exe)** and open it.
 2. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The installer isn't signed yet, so Windows doesn't know who made it.
 3. To quit, right-click the dock or press `Ctrl` `Alt` `Shift` `Q`.
-
-<details>
-<summary><b>Build it yourself</b></summary>
-
-<br>
-
-1. Install Visual Studio with **Desktop development with C++**.
-2. Clone this repository and run `build.bat`. You get one file, `BubuOS.exe`, with everything inside.
-3. For a setup program, compile `installer/BubuOS.iss` with [Inno Setup 6](https://jrsoftware.org/isdl.php).
-
-`test.bat` checks the shader and the logic without starting BubuOS.
-
-After changing anything in `fonts`, `art`, `cursors`, `sounds` or `glass.hlsl`, run `python gen_res.py` first. More in [BUILD.txt](BUILD.txt).
-
-</details>
 
 <details>
 <summary><b>How the glass works</b></summary>
@@ -204,7 +186,7 @@ BubuOS is written in C++ with Direct3D 11, Direct2D and DirectComposition. Its w
 
 - Only the main monitor gets the glass. Rotated screens are not supported.
 - File search is instant when [Everything](https://www.voidtools.com) is running. Without it, BubuOS searches the folders itself.
-- The weather widget contacts ipwho.is (to find your city from your internet address) and open-meteo.com. Turn it off in Settings > Widgets, or pick a city by typing `weather Paris` in Quick Search.
+- The weather comes from open-meteo.com. Type `weather Paris` in Quick Search to choose a city, or click the widget to let ipwho.is find it from your internet address. It shows Celsius; right-click it for Fahrenheit.
 - Taskbar missing? Run `restore-taskbar.bat`.
 
 </details>
